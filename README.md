@@ -126,7 +126,5 @@ désactive GitHub Pages et rend le site inaccessible (erreur 404).
 
 ## Reste à faire
 
-- [ ] Google Cybersecurity Certificate : justificatif à ajouter (PDF Credly ou Coursera)
-- [ ] NDG Linux Essentials : fournir le justificatif, ou retirer la ligne si seul
-      *Linux Unhatched* a été suivi
+- [ ] Google Cloud Cybersecurity Certificate : image du badge à ajouter (PDF exporté depuis Credly)
 - [ ] Facultatif : notes techniques sur deux ou trois défis du CTF
