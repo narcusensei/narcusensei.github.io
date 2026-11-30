@@ -40,9 +40,11 @@ Incrémenter le numéro de version dans **toutes les pages** (`style.css?v=4` �
 Remplacer `cv/CV-Lenaic-Dissake.pdf` par la nouvelle version (garder le même nom de fichier).
 
 ### Ajouter un certificat
-1. Exporter le certificat en PNG dans `assets/img/` :
-   - une image pleine taille `cert-nom.png` (environ 1870 px de large) ;
-   - une vignette `cert-nom-thumb.png` (560 px de large).
+1. Placer deux images du certificat dans `assets/img/` :
+   - une image en grand `cert-nom.webp` (WebP qualité 90, environ 1760 px de large) ;
+   - une vignette `cert-nom-thumb.webp` (560 px de large).
+
+   Le WebP qualité 90 garde le texte net pour un poids environ quatre fois moindre que le PNG.
 2. Dans `index.html`, section `#certifications`, ajouter une ligne sur ce modèle :
    ```html
    <div class="cert-item">
@@ -53,24 +55,31 @@ Remplacer `cv/CV-Lenaic-Dissake.pdf` par la nouvelle version (garder le même no
        <button class="cert-view" type="button" data-cert="dlg-nom">Voir le certificat</button>
      </div>
      <button class="cert-thumb" type="button" data-cert="dlg-nom" aria-label="Agrandir le certificat …">
-       <img src="assets/img/cert-nom-thumb.png" alt="" loading="lazy" width="560" height="396">
+       <img src="assets/img/cert-nom-thumb.webp" alt="" loading="lazy" width="560" height="433">
      </button>
      <span class="year">2026</span>
    </div>
    ```
 3. Ajouter la visionneuse correspondante juste avant le footer :
    ```html
-   <dialog class="cert-dialog" id="dlg-nom" aria-label="Intitulé du certificat">
+   <dialog class="cert-dialog" id="dlg-nom" aria-label="Intitulé du certificat" style="--ratio:1.2941;">
      <button class="cert-close" type="button" aria-label="Fermer">&times;</button>
-     <img src="assets/img/cert-nom.png" alt="Description du certificat" width="1871" height="1323">
+     <img src="assets/img/cert-nom.webp" alt="Description du certificat" loading="lazy" width="1760" height="1360">
      <div class="dlg-bar">
-       <span>Organisme</span>
+       <span>Organisme · date d'émission</span>
        <span class="dlg-links">
-         <a href="assets/img/cert-nom.png" target="_blank" rel="noopener">Ouvrir en pleine taille</a>
+         <a href="Lien public de vérification" target="_blank" rel="noopener">Vérifier ce badge</a>
+         <a href="assets/img/cert-nom.webp" target="_blank" rel="noopener">Ouvrir en pleine taille</a>
        </span>
      </div>
    </dialog>
    ```
+   - `--ratio` vaut la largeur de l'image divisée par sa hauteur (1.2941 pour une page
+     paysage au format lettre, 1.4142 pour un A4 paysage) : la visionneuse s'en sert pour
+     tenir dans l'écran.
+   - `loading="lazy"` sur l'image en grand : elle ne se charge qu'à l'ouverture.
+   - Le lien de vérification est facultatif.
+
    L'ouverture et la fermeture sont gérées automatiquement par `main.js`.
 
 ### Ajouter une capture d'écran

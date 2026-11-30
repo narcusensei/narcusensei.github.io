@@ -17,7 +17,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Visionneuse de certificats : tout élément [data-cert] ouvre le <dialog> du même id
   document.querySelectorAll("[data-cert]").forEach((trigger) => {
+    // Le certificat en grand se charge à la demande : le demander dès que l'on survole ou vise son
+    // déclencheur, et au clic pour un écran tactile (qui ne survole pas avant de cliquer)
+    const preparer = () => {
+      const img = document.getElementById(trigger.dataset.cert)?.querySelector("img");
+      if (img) img.loading = "eager";
+    };
+    trigger.addEventListener("pointerenter", preparer);
+    trigger.addEventListener("focus", preparer);
+
     trigger.addEventListener("click", () => {
+      preparer();
       const dlg = document.getElementById(trigger.dataset.cert);
       if (dlg && typeof dlg.showModal === "function" && !dlg.open) dlg.showModal();
     });

@@ -1079,10 +1079,12 @@ main section[id] { scroll-margin-top: 76px; }
   transform: translateY(-2px);
 }
 
-.cert-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* contain : les certificats n'ont pas tous le même format, aucun bord n'est rogné */
+.cert-thumb img { display: block; width: 100%; height: 100%; object-fit: contain; }
 
 .cert-dialog {
-  width: min(1060px, 94vw, calc((94vh - 52px) * 1.4142));
+  --ratio: 1.4142; /* largeur / hauteur du certificat : sert à le faire tenir en hauteur */
+  width: min(1060px, 94vw, calc((94vh - 52px) * var(--ratio)));
   margin: auto; /* la règle globale * { margin: 0 } écrase le centrage natif des <dialog> */
   max-width: none;
   max-height: 94vh;
