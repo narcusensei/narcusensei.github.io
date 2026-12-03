@@ -1271,6 +1271,11 @@ a.cert-view { cursor: pointer; }
   gap: 22px;
 }
 
+/* Trois cartes : quand la grille n'en porte que deux, la troisième prend toute la rangée */
+@media (min-width: 710px) and (max-width: 1051px) {
+  .events-grid > :last-child { grid-column: 1 / -1; }
+}
+
 /* Bandeau photo : un aperçu de la galerie, vers la page Événements */
 .event-banner {
   position: relative;

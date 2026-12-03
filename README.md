@@ -8,7 +8,7 @@ Hébergé sur GitHub Pages à l'adresse **https://narcusensei.github.io**
 ```
 portfolio/
 ├── index.html                    Page d'accueil (hero, projets, à propos, compétences, certifications, événements, contact)
-├── evenements.html               CTF Hacking du CLUSIR et inauguration du Campus Cyber (textes, galerie photo, vidéo)
+├── evenements.html               24h00 de CSB, CTF Hacking du CLUSIR, inauguration du Campus Cyber (textes, galerie photo, vidéo)
 ├── projets/
 │   ├── vsphere-ad.html           Lab vSphere + Active Directory
 │   ├── vps-kazoku-bot.html       VPS Linux durci + KAZOKU-BOT
@@ -34,7 +34,7 @@ et dans le `footer` de chaque page. Rechercher/remplacer `lenaic.dissake69@gmail
 dans tous les fichiers.
 
 ### Modifier `style.css` ou `main.js`
-Incrémenter le numéro de version dans **toutes les pages** (`style.css?v=7` → `?v=8`,
+Incrémenter le numéro de version dans **toutes les pages** (`style.css?v=8` → `?v=9`,
 `main.js?v=6` → `?v=7`) pour le fichier modifié. Sans cela, les navigateurs gardent
 l'ancienne version en cache.
 
@@ -166,4 +166,5 @@ désactive GitHub Pages et rend le site inaccessible (erreur 404).
 
 - [ ] Google Cloud Cybersecurity Certificate : image du badge à ajouter (PDF exporté depuis Credly)
 - [ ] CTF Hacking du CLUSIR : résultat de l'équipe à préciser si vous voulez le publier
+- [ ] 24h00 de CSB : votre rôle dans l'exercice et une photo, si vous voulez les ajouter
 - [ ] Facultatif : notes techniques sur deux ou trois défis du CTF
