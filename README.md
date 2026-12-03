@@ -7,7 +7,8 @@ Hébergé sur GitHub Pages à l'adresse **https://narcusensei.github.io**
 
 ```
 portfolio/
-├── index.html                    Page d'accueil (hero, projets, à propos, compétences, certifications, contact)
+├── index.html                    Page d'accueil (hero, projets, à propos, compétences, certifications, événements, contact)
+├── evenements.html               CTF Hacking du CLUSIR et inauguration du Campus Cyber (textes, galerie photo, vidéo)
 ├── projets/
 │   ├── vsphere-ad.html           Lab vSphere + Active Directory
 │   ├── vps-kazoku-bot.html       VPS Linux durci + KAZOKU-BOT
@@ -18,7 +19,7 @@ portfolio/
 ├── assets/
 │   ├── css/style.css             Tous les styles (couleurs : variables en haut du fichier)
 │   ├── js/main.js                Menu mobile, année du footer, visionneuse de certificats, terminal animé
-│   └── img/                      Photo, favicon, captures d'écran, certificats (cert-*.png)
+│   └── img/                      Photo, favicon, captures d'écran, certificats (cert-*), photos des événements (evt-*)
 └── cv/CV-Lenaic-Dissake.pdf      CV téléchargeable
 ```
 
@@ -33,8 +34,9 @@ et dans le `footer` de chaque page. Rechercher/remplacer `lenaic.dissake69@gmail
 dans tous les fichiers.
 
 ### Modifier `style.css` ou `main.js`
-Incrémenter le numéro de version dans **toutes les pages** (`style.css?v=4` → `?v=5`,
-`main.js?v=4` → `?v=5`). Sans cela, les navigateurs gardent l'ancienne version en cache.
+Incrémenter le numéro de version dans **toutes les pages** (`style.css?v=7` → `?v=8`,
+`main.js?v=6` → `?v=7`) pour le fichier modifié. Sans cela, les navigateurs gardent
+l'ancienne version en cache.
 
 ### Mettre à jour le CV
 Remplacer `cv/CV-Lenaic-Dissake.pdf` par la nouvelle version (garder le même nom de fichier).
@@ -93,6 +95,42 @@ Remplacer `cv/CV-Lenaic-Dissake.pdf` par la nouvelle version (garder le même no
    ```
    Côté accueil, le chemin s'écrit `assets/img/capture.png` (sans `../`).
 
+### Ajouter une photo à la galerie des événements
+1. Déposer la photo dans `assets/img/` au format WebP, sans ses métadonnées : une photo de
+   téléphone garde sinon la date, le modèle d'appareil et parfois la position. Suffit de
+   l'enregistrer à nouveau dans un outil d'image sans cocher « conserver les métadonnées ».
+   Environ 2000 px de large en paysage, 1200 px en portrait, qualité 80 à 85.
+2. Dans `evenements.html`, ajouter une vignette dans `<div class="gallery">` :
+   ```html
+   <figure class="g-item tall">
+     <button class="g-open" type="button" data-cert="dlg-evt-nom" aria-label="Agrandir : …">
+       <img src="assets/img/evt-nom.webp" alt="Description de la photo." loading="lazy" width="1200" height="2133">
+     </button>
+     <figcaption>Légende visible sous la vignette</figcaption>
+   </figure>
+   ```
+   - `tall` pour une photo portrait, `wide` pour un paysage. La galerie compte six colonnes :
+     un paysage en occupe trois, un portrait deux, la vidéo quatre et la tuile de texte deux.
+     Toute rangée doit être remplie (3 + 3, 4 + 2, 2 + 2 + 2) pour ne pas laisser de vide.
+3. Ajouter la visionneuse correspondante avec les autres, avant le footer :
+   ```html
+   <dialog class="cert-dialog photo" id="dlg-evt-nom" aria-label="Photo — …" style="--ratio:0.5625;">
+     <button class="cert-close" type="button" aria-label="Fermer">&times;</button>
+     <img src="assets/img/evt-nom.webp" alt="Description de la photo." loading="lazy" width="1200" height="2133">
+     <div class="dlg-bar">
+       <span>Inauguration du Campus Cyber Auvergne-Rhône-Alpes · 30 novembre 2026</span>
+       <span class="dlg-links"><a href="assets/img/evt-nom.webp" target="_blank" rel="noopener">Ouvrir en pleine taille</a></span>
+     </div>
+   </dialog>
+   ```
+   - `--ratio` vaut la largeur de l'image divisée par sa hauteur (0.5625 pour un portrait
+     9:16, 1.7778 pour un paysage 16:9) : la visionneuse s'en sert pour tenir dans l'écran.
+   - La classe `photo` réserve plus de hauteur à la légende, qui passe sur plusieurs lignes
+     dans une fenêtre étroite.
+   - La vignette rogne la photo (16:9 ou 3:4) ; la visionneuse la montre en entier.
+
+   L'ouverture et la fermeture sont gérées par `main.js`, comme pour les certificats.
+
 ### Ajouter une room TryHackMe
 Dans `projets/tryhackme.html`, dupliquer un bloc `<article class="writeup">…</article>`
 et suivre la structure : La room / Ce que j'y ai travaillé / Leçon défensive.
@@ -127,4 +165,5 @@ désactive GitHub Pages et rend le site inaccessible (erreur 404).
 ## Reste à faire
 
 - [ ] Google Cloud Cybersecurity Certificate : image du badge à ajouter (PDF exporté depuis Credly)
+- [ ] CTF Hacking du CLUSIR : résultat de l'équipe à préciser si vous voulez le publier
 - [ ] Facultatif : notes techniques sur deux ou trois défis du CTF

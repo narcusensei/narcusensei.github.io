@@ -455,6 +455,8 @@ main section[id] { scroll-margin-top: 76px; }
 .project-card h3 { font-size: 18.5px; font-weight: 700; letter-spacing: -0.01em; }
 
 .project-card .tag {
+  align-self: flex-start; /* le badge épouse son texte au lieu de s'étirer sur toute la carte */
+  max-width: 100%;
   font-family: var(--font-mono);
   font-size: 12px;
   color: var(--accent);
@@ -1087,7 +1089,8 @@ a.cert-view { cursor: pointer; }
 
 .cert-dialog {
   --ratio: 1.4142; /* largeur / hauteur du certificat : sert à le faire tenir en hauteur */
-  width: min(1060px, 94vw, calc((94vh - 52px) * var(--ratio)));
+  --bar: 52px; /* hauteur réservée à la barre de légende */
+  width: min(1060px, 94vw, calc((94vh - var(--bar)) * var(--ratio)));
   margin: auto; /* la règle globale * { margin: 0 } écrase le centrage natif des <dialog> */
   max-width: none;
   max-height: 94vh;
@@ -1142,6 +1145,9 @@ a.cert-view { cursor: pointer; }
 .cert-dialog .dlg-bar code { font-family: var(--font-mono); color: var(--accent); }
 
 .cert-dialog .dlg-links { display: inline-flex; flex-wrap: wrap; gap: 6px 18px; }
+
+/* Photos de la galerie : légende plus longue, qui passe sur deux lignes quand la fenêtre est étroite */
+.cert-dialog.photo { --bar: 104px; }
 
 /* Certificat intégré dans une page projet */
 .cert-open {
@@ -1256,4 +1262,158 @@ a.cert-view { cursor: pointer; }
     font-weight: 400;
     color: var(--text-muted);
   }
+}
+
+/* ---------- Événements ---------- */
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 22px;
+}
+
+/* Bandeau photo : un aperçu de la galerie, vers la page Événements */
+.event-banner {
+  position: relative;
+  display: block;
+  margin-top: 22px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-panel);
+}
+
+.event-banner:hover { text-decoration: none; border-color: var(--accent-border); }
+
+.event-banner img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  object-position: 50% 38%; /* la scène et les écrans, pas les têtes du premier rang */
+  transition: transform 0.3s ease;
+}
+
+.event-banner:hover img { transform: scale(1.03); }
+
+.event-banner span {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  max-width: calc(100% - 32px);
+  padding: 8px 12px;
+  border: 1px solid var(--accent-border);
+  border-radius: 8px;
+  background: rgba(6, 10, 20, 0.85);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Sous-titres d'une section (L'événement, Ma participation…) */
+.project-section h3 { margin-top: 28px; margin-bottom: 12px; font-size: 17px; font-weight: 700; }
+
+.project-section .project-meta { margin-top: 20px; }
+
+/* ---------- Galerie de photos (page Événements) ---------- */
+/* Six colonnes : deux photos en 16:9, puis vidéo + tuile, puis trois portraits ;
+   chaque rangée est homogène, donc aucune case ne laisse de vide */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.g-item {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-panel);
+}
+
+.g-item:hover { border-color: var(--accent-border); }
+
+.g-item.wide { grid-column: span 3; }
+.g-item.tall { grid-column: span 2; }
+.g-item.video { grid-column: span 4; }
+.g-item.tile { grid-column: span 2; }
+
+.g-open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: zoom-in;
+}
+
+.g-open img, .g-item video {
+  display: block;
+  width: 100%;
+  height: auto; /* sinon l'attribut height de l'image l'emporte sur le cadre ci-dessous */
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.g-item.wide .g-open img { aspect-ratio: 16 / 9; }
+.g-item.tall .g-open img { aspect-ratio: 3 / 4; }
+
+.g-open:hover img { transform: scale(1.03); }
+
+.g-item.video { aspect-ratio: 16 / 9; }
+.g-item video { height: 100%; background: #000; }
+
+.g-item figcaption {
+  padding: 12px 16px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+/* Tuile texte : les missions du Campus Cyber, en forme de terminal */
+.g-item.tile { display: flex; flex-direction: column; }
+
+.tile-body {
+  flex: 1 1 auto;
+  padding: 20px 22px;
+  background: var(--bg-code);
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.tile-body .term-line { display: block; }
+
+@media (max-width: 1000px) and (min-width: 781px) {
+  /* Six entrées au menu : resserrées pour tenir à côté du logo */
+  .main-nav { gap: 16px; }
+  .main-nav a { font-size: 13.5px; }
+}
+
+@media (max-width: 900px) {
+  /* Vidéo et tuile côte à côte : la tuile a besoin de largeur pour rester lisible */
+  .g-item.video, .g-item.tile { grid-column: span 3; }
+}
+
+@media (max-width: 640px) {
+  .event-banner img { height: 180px; }
+  .event-banner span { font-size: 12px; }
+
+  .gallery { gap: 12px; }
+  .g-item.wide, .g-item.video, .g-item.tile { grid-column: 1 / -1; }
+}
+
+@media (max-width: 560px) {
+  .g-item.tall { grid-column: span 3; }
+  /* Le troisième portrait, seul sur sa rangée, passe en pleine largeur */
+  .g-item.tall:last-child { grid-column: 1 / -1; }
+  .g-item.tall:last-child .g-open img { aspect-ratio: 16 / 9; }
+}
+
+@media (max-width: 400px) {
+  /* Titre de section long : le numéro reste en haut, au lieu de flotter au milieu du titre */
+  .project-section h2 { align-items: flex-start; }
+  .project-section h2 .num { margin-top: 5px; }
 }
